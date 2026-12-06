@@ -37,6 +37,8 @@ npm install --global @wyrd-company/async-codex-mcp
 
 Pass a YAML file path as the first CLI argument, or set `ASYNC_CODEX_MCP_CONFIG`. If no config is provided, a single `codex` profile is created with `danger-full-access` sandboxing and `never` approval policy.
 
+A YAML merge sequence can contain up to 100 source mappings. Across the file, the parser counts each merged mapping and each of its keys toward a limit of 10,000. If you exceed either limit, write some of the inherited settings directly in the destination mapping.
+
 Callbacks are enabled by default. `callbacks.askTimeoutSec` (default 3600, also settable per tool under `tools.<name>.callbacks`) is passed to Codex as the callback MCP server's `tool_timeout_sec` — the ceiling on how long a blocking `async_codex_ask_user` call can wait for an answer. Without it, Codex aborts blocked asks at its default 60-second tool timeout and the session fails.
 
 `codex.requestTimeoutSec` (default 86400) sets the app-server request and turn wait limit. Turn notifications reset the turn wait limit; expiry requests a turn interruption. Initialization retains the previous 60-second SDK connection limit. Codex service diagnostics stay in its service logs; connection errors appear in session results.
